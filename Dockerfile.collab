@@ -1,0 +1,19 @@
+# Self-hosted Yjs collab server (server/collab). Deploy anywhere that runs containers and
+# supports WebSockets: Fly.io, Railway, Render, a VM, Kubernetes…
+FROM node:24-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
+
+# Only the code the collab server imports.
+COPY tsconfig.json ./
+COPY server ./server
+COPY src/lib ./src/lib
+COPY src/server ./src/server
+
+USER node
+EXPOSE 1234
+HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1:${PORT:-1234}/healthz || exit 1
+CMD ["node_modules/.bin/tsx", "server/collab/index.ts"]

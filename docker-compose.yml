@@ -1,0 +1,21 @@
+# Local development database. Port 5434 avoids clashing with other local Postgres instances.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: whiteboard
+      POSTGRES_PASSWORD: whiteboard
+      POSTGRES_DB: whiteboard
+    ports:
+      - "5434:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U whiteboard"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:

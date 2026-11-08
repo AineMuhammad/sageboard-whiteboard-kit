@@ -168,4 +168,4 @@ DECISIONS.md                      Choices made and how to change them
 
 ## License
 
-See [LICENSE.md](LICENSE.md).
+Commercial license — see [LICENSE.md](LICENSE.md). Not for redistribution or resale as source code.
